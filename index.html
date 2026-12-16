@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curio — Learn AI, one idea at a time</title>
+  <meta name="description" content="Free, short lessons that help students understand AI, use it honestly, and check its answers.">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Curio">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/home" aria-label="Curio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">curio<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/learn" data-nav="learn">Lessons</a>
+        <a href="#/quiz" data-nav="quiz">Quiz</a>
+        <a href="#/toolkit" data-nav="toolkit">Study toolkit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-small btn-dark header-cta" id="header-cta" href="#/learn">Start learning</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#/home" aria-label="Curio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name">curio<span class="brand-dot">.</span></span>
+        </a>
+        <p>AI literacy for curious students. Learn it, question it, use it well.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/learn">Lessons</a>
+        <a href="#/quiz">Quiz</a>
+        <a href="#/toolkit">Study toolkit</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Built for learning. No account needed. Progress stays in this browser.</span>
+      <span>© 2026 Curio</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
