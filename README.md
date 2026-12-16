@@ -44,3 +44,5 @@ Created as a student project.
 ---
 
 ⭐ If you like this project, consider giving it a star!
+## 🌐 Website Preview
+![Curio Website](curio-preview.png)
