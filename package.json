@@ -1,0 +1,13 @@
+{
+  "name": "curio-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Curio — a student-friendly AI learning site.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check data.js && node --check app.js && node --check server.js && node --check sw.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
