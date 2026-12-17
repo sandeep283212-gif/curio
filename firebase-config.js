@@ -1,12 +1,10 @@
 /* Curio Firebase config.
-   Replace the placeholder values below with your own.
-   Get them from: Firebase Console -> Project settings -> Your apps -> SDK setup and configuration.
-   If the values are still placeholders, login will show a setup message. */
+   Values are client-side config, not secrets. */
 window.CURIO_FIREBASE_CONFIG = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT.firebasestorage.app',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyDbYXvXBdtnkSVSs3bd3ckm7d2XmKjRwOc',
+  authDomain: 'curio-6470c.firebaseapp.com',
+  projectId: 'curio-6470c',
+  storageBucket: 'curio-6470c.firebasestorage.app',
+  messagingSenderId: '857134708096',
+  appId: '1:857134708096:web:06ff241dfa53e4e5b3fd65'
 };
