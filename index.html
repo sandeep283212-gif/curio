@@ -32,10 +32,12 @@
         <a href="#/learn" data-nav="learn">Lessons</a>
         <a href="#/quiz" data-nav="quiz">Quiz</a>
         <a href="#/toolkit" data-nav="toolkit">Study toolkit</a>
+        <a href="#/account" data-nav="account">Account</a>
       </nav>
 
       <div class="header-actions">
         <a class="btn btn-small btn-dark header-cta" id="header-cta" href="#/learn">Start learning</a>
+        <a class="header-auth" id="header-auth" href="#/login">Log in</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
           <span></span><span></span>
         </button>
@@ -60,15 +62,19 @@
         <a href="#/learn">Lessons</a>
         <a href="#/quiz">Quiz</a>
         <a href="#/toolkit">Study toolkit</a>
+        <a href="#/account">Account</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>Built for learning. No account needed. Progress stays in this browser.</span>
+      <span>Progress stays in this browser. Sign in to keep your place across devices (when configured).</span>
       <span>© 2026 Curio</span>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

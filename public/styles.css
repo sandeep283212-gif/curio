@@ -3493,3 +3493,47 @@ main:focus {
     transition: none;
   }
 }
+
+/* ---------- Auth ---------- */
+.header-auth {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink, #1b1f1a);
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.header-auth:hover { background: rgba(0,0,0,0.06); }
+
+.auth-wrap { padding: 2rem 0 4rem; }
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+  background: #fffdf8;
+  border: 1px solid #e8e1d2;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.auth-form .field { margin-bottom: 1rem; }
+.auth-form label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.auth-form input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d9d2c2;
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+.auth-form input:focus { outline: 2px solid #1a6a59; outline-offset: 1px; }
+.btn-full { width: 100%; }
+.auth-error {
+  color: #b03a2e;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.75rem;
+}
+.auth-links { text-align: center; margin-top: 1rem; font-size: 0.9rem; }
+.auth-note { color: #52615a; font-size: 0.9rem; margin: 0.5rem 0; }
+.account-info p { margin: 0.4rem 0; }

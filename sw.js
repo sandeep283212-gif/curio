@@ -1,4 +1,4 @@
-const CACHE = 'curio-v2';
+const CACHE = 'curio-v3';
 
 const ASSETS = [
   '/',
@@ -6,6 +6,7 @@ const ASSETS = [
   '/styles.css',
   '/data.js',
   '/app.js',
+  '/firebase-config.js',
   '/manifest.webmanifest',
   '/assets/favicon.svg',
   '/assets/icon-192.png',

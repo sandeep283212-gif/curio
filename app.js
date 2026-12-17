@@ -95,6 +95,44 @@
 
   let progress = loadProgress();
 
+  /* ---------- Firebase auth ---------- */
+
+  const firebaseConfig = (window.CURIO_FIREBASE_CONFIG && window.CURIO_FIREBASE_CONFIG.apiKey && window.CURIO_FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY')
+    ? window.CURIO_FIREBASE_CONFIG
+    : null;
+
+  let firebaseAuth = null;
+  let currentUser = null;
+  let authReady = false;
+  let authError = null;
+
+  function isFirebaseConfigured() {
+    return !!firebaseConfig;
+  }
+
+  function initFirebase() {
+    if (!isFirebaseConfigured()) return false;
+    if (typeof firebase === 'undefined') return false;
+    try {
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      firebaseAuth = firebase.auth();
+      firebaseAuth.onAuthStateChanged((user) => {
+        currentUser = user;
+        authReady = true;
+        updateHeaderAuth();
+        // Re-render current route if it is auth-related.
+        const route = getRoute();
+        if (route.name === 'login' || route.name === 'signup' || route.name === 'account') {
+          renderRoute();
+        }
+      });
+      return true;
+    } catch (error) {
+      authError = error && error.message ? error.message : 'Firebase failed to start.';
+      return false;
+    }
+  }
+
   function isDone(lessonId) {
     return progress.completed.includes(lessonId);
   }
@@ -154,13 +192,25 @@
     const raw = window.location.hash.replace(/^#\/?/, '');
     if (!raw) return { name: 'home' };
     const [name, ...rest] = raw.split('/');
-    if (name === 'learn' || name === 'quiz' || name === 'toolkit') return { name };
+    if (name === 'learn' || name === 'quiz' || name === 'toolkit' || name === 'login' || name === 'signup' || name === 'account') return { name };
     if (name === 'lesson' && rest[0]) return { name: 'lesson', id: decodeURIComponent(rest[0]) };
     return { name: 'home' };
   }
 
+  function updateHeaderAuth() {
+    const link = qs('#header-auth');
+    if (!link) return;
+    if (currentUser) {
+      link.textContent = 'Account';
+      link.href = '#/account';
+    } else {
+      link.textContent = 'Log in';
+      link.href = '#/login';
+    }
+  }
+
   function updateHeader(route) {
-    const active = route.name === 'lesson' ? 'learn' : route.name;
+    const active = route.name === 'lesson' ? 'learn' : route.name === 'account' ? 'account' : route.name;
     qsa('.main-nav a').forEach((link) => {
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -220,9 +270,13 @@
     else if (route.name === 'lesson') renderLesson(route.id);
     else if (route.name === 'quiz') renderQuiz();
     else if (route.name === 'toolkit') renderToolkit();
+    else if (route.name === 'login') renderLogin();
+    else if (route.name === 'signup') renderSignup();
+    else if (route.name === 'account') renderAccount();
     else renderHome();
 
     updateHeader(route);
+    updateHeaderAuth();
 
     if (scroll) window.scrollTo(0, 0);
   }
@@ -1086,6 +1140,99 @@
     renderDeck();
   }
 
+  /* ---------- Auth views ---------- */
+
+  function renderAuthShell(title, subtitle, body) {
+    const main = qs('#main');
+    main.innerHTML = `
+      <section class="page-head">
+        <div class="container">
+          <p class="eyebrow">Account</p>
+          <h1>${title}</h1>
+          <p class="page-lead">${subtitle}</p>
+        </div>
+      </section>
+      <section class="auth-wrap">
+        <div class="container">
+          <div class="auth-card">${body}</div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderLogin() {
+    if (currentUser) {
+      window.location.hash = '#/account';
+      return;
+    }
+    if (!isFirebaseConfigured()) {
+      renderAuthShell('Sign in', 'Login is not set up yet.', `
+        <p class="auth-note">Firebase is not configured. Add your Firebase config to <code>firebase-config.js</code>, then reload. See the setup steps in <code>FIREBASE_SETUP.md</code>.</p>
+        <p class="auth-links"><a href="#/home">Back home</a></p>
+      `);
+      return;
+    }
+    renderAuthShell('Sign in', 'Use your email and password to continue.', `
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="auth-error" id="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full">Sign in ${icon('arrow')}</button>
+      </form>
+      <p class="auth-links">No account yet? <a href="#/signup">Create one</a></p>
+    `);
+  }
+
+  function renderSignup() {
+    if (currentUser) {
+      window.location.hash = '#/account';
+      return;
+    }
+    if (!isFirebaseConfigured()) {
+      renderAuthShell('Create account', 'Login is not set up yet.', `
+        <p class="auth-note">Firebase is not configured. Add your Firebase config to <code>firebase-config.js</code>, then reload. See the setup steps in <code>FIREBASE_SETUP.md</code>.</p>
+        <p class="auth-links"><a href="#/home">Back home</a></p>
+      `);
+      return;
+    }
+    renderAuthShell('Create account', 'Use an email and a password (at least 6 characters).', `
+      <form id="signup-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <input id="signup-password" type="password" autocomplete="new-password" required minlength="6">
+        </div>
+        <p class="auth-error" id="signup-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full">Create account ${icon('arrow')}</button>
+      </form>
+      <p class="auth-links">Already have an account? <a href="#/login">Sign in</a></p>
+    `);
+  }
+
+  function renderAccount() {
+    if (!currentUser) {
+      window.location.hash = '#/login';
+      return;
+    }
+    renderAuthShell('Your account', 'You are signed in.', `
+      <div class="account-info">
+        <p><strong>Email:</strong> ${escapeHtml(currentUser.email || '')}</p>
+        <p class="auth-note">Your lesson progress is saved in this browser. Signing in keeps your identity; progress sync across devices is not enabled yet.</p>
+      </div>
+      <button type="button" class="btn btn-dark btn-full" id="logout-btn">Sign out</button>
+      <p class="auth-links"><a href="#/home">Back home</a></p>
+    `);
+  }
+
   /* ---------- Event handling ---------- */
 
   function handleMainClick(event) {
@@ -1159,6 +1306,16 @@
       return;
     }
 
+    if (target.closest('#logout-btn')) {
+      if (firebaseAuth) {
+        firebaseAuth.signOut().then(() => {
+          showToast('Signed out.');
+          window.location.hash = '#/home';
+        }).catch(() => showToast('Could not sign out.'));
+      }
+      return;
+    }
+
     if (target.closest('#flashcard')) {
       deck.flipped = !deck.flipped;
       renderDeck();
@@ -1175,6 +1332,68 @@
     const masterBtn = target.closest('[data-master]');
     if (masterBtn) {
       markCard(masterBtn.dataset.master);
+    }
+  }
+
+  function setAuthError(id, message) {
+    const el = qs(id);
+    if (el) el.textContent = message || '';
+  }
+
+  async function handleLoginSubmit(event) {
+    event.preventDefault();
+    if (!firebaseAuth) return;
+    const email = qs('#login-email').value.trim();
+    const password = qs('#login-password').value;
+    setAuthError('#login-error', '');
+    try {
+      await firebaseAuth.signInWithEmailAndPassword(email, password);
+      showToast('Signed in.');
+      window.location.hash = '#/account';
+    } catch (error) {
+      setAuthError('#login-error', friendlyAuthError(error));
+    }
+  }
+
+  async function handleSignupSubmit(event) {
+    event.preventDefault();
+    if (!firebaseAuth) return;
+    const email = qs('#signup-email').value.trim();
+    const password = qs('#signup-password').value;
+    setAuthError('#signup-error', '');
+    try {
+      await firebaseAuth.createUserWithEmailAndPassword(email, password);
+      showToast('Account created.');
+      window.location.hash = '#/account';
+    } catch (error) {
+      setAuthError('#signup-error', friendlyAuthError(error));
+    }
+  }
+
+  function friendlyAuthError(error) {
+    const code = error && error.code ? error.code : '';
+    const map = {
+      'auth/invalid-email': 'That email looks wrong.',
+      'auth/user-disabled': 'This account is disabled.',
+      'auth/user-not-found': 'No account found with that email.',
+      'auth/wrong-password': 'Wrong password.',
+      'auth/invalid-credential': 'Wrong email or password.',
+      'auth/email-already-in-use': 'That email is already in use.',
+      'auth/weak-password': 'Password must be at least 6 characters.',
+      'auth/too-many-requests': 'Too many tries. Wait a moment and try again.',
+      'auth/network-request-failed': 'Network problem. Check your connection.'
+    };
+    return map[code] || (error && error.message ? error.message : 'Something went wrong.');
+  }
+
+  function handleMainSubmit(event) {
+    if (event.target && event.target.id === 'login-form') {
+      handleLoginSubmit(event);
+      return;
+    }
+    if (event.target && event.target.id === 'signup-form') {
+      handleSignupSubmit(event);
+      return;
     }
   }
 
@@ -1214,6 +1433,7 @@
 
     main.addEventListener('click', handleMainClick);
     main.addEventListener('input', handleMainInput);
+    main.addEventListener('submit', handleMainSubmit);
 
     const skipLink = qs('.skip-link');
     if (skipLink) {
@@ -1226,6 +1446,8 @@
 
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
 
+    initFirebase();
+    updateHeaderAuth();
     renderRoute();
 
     if ('serviceWorker' in navigator) {
